@@ -2,7 +2,7 @@
 <dependencies>
   <!-- Android dependency: PremiumAds MAX Adapter from JFrog -->
   <androidPackages>
-    <androidPackage spec="net.premiumads.sdk:max-adapter:1.0.1">
+    <androidPackage spec="net.premiumads.sdk:max-adapter:1.0.2">
       <repositories>
         <repository>https://repo.premiumads.net/artifactory/mobile-ads-sdk/</repository>
       </repositories>
@@ -12,9 +12,18 @@
     <androidPackage spec="com.google.android.gms:play-services-ads:23.0.0" />
   </androidPackages>
 
-  <!-- iOS dependency: PremiumAdsMaxAdapter from CocoaPods -->
+  <!-- iOS dependency: PremiumAdsMaxAdapter as a Swift package.
+       Used by EDM4U 1.2.187+ (or Unity External Dependency Manager 2.1+) on Unity 2021.3+
+       when "Swift Package Manager Integration" is on in the iOS Resolver settings. -->
+  <remoteSwiftPackage url="https://github.com/premium-ads/max-adapter-ios-spm.git"
+                      version="1.0.2" upToNextMajor="true">
+    <swiftPackage name="PremiumAdsMaxAdapter" replacesPod="PremiumAdsMaxAdapter" />
+  </remoteSwiftPackage>
+
+  <!-- Fallback for resolvers without Swift package support. CocoaPods Trunk stopped at
+       adapter 1.0.1; the Swift package above replaces this pod when it is used. -->
   <iosPods>
-    <iosPod name="PremiumAdsMaxAdapter" version="~> 1.0.0">
+    <iosPod name="PremiumAdsMaxAdapter" version="~> 1.0">
       <sources>
         <source>https://cdn.cocoapods.org/</source>
       </sources>

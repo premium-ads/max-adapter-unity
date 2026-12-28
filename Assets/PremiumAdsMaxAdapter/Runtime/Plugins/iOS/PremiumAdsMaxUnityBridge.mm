@@ -2,20 +2,18 @@
 
 #import <Foundation/Foundation.h>
 
-// Forward declaration of the Swift class
-@interface PremiumAdsAdapter : NSObject
-+ (void)setDebug:(BOOL)enabled;
-@end
-
 extern "C" {
     void _PremiumAdsMaxSetDebug(bool enabled) {
         // Use NSClassFromString to avoid hard linking the framework
-        Class adapterClass = NSClassFromString(@"PremiumAdsMaxAdapter.PremiumAdsAdapter");
+        // Adapter 1.0.2+ registers as PremiumAdsMaxAdapter. Older adapters used
+        // PremiumAdsAdapter, a name the PremiumAds Google (AdMob) adapter also owns,
+        // so only fall back to it when the new name is missing.
+        Class adapterClass = NSClassFromString(@"PremiumAdsMaxAdapter");
         if (!adapterClass) {
             adapterClass = NSClassFromString(@"PremiumAdsAdapter");
         }
         if (!adapterClass) {
-            NSLog(@"[PremiumAdsUnityBridge] PremiumAdsAdapter class not found");
+            NSLog(@"[PremiumAdsUnityBridge] PremiumAdsMaxAdapter class not found");
             return;
         }
 

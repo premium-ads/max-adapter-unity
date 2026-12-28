@@ -6,7 +6,7 @@ Unity plugin for the PremiumAds mediation adapter on AppLovin MAX (Android + iOS
 
 - Unity 2022.3 LTS or newer (Unity 6 supported)
 - [AppLovin MAX Unity Plugin](https://developers.applovin.com/en/unity/overview/integration) (required)
-- [External Dependency Manager for Unity (EDM4U)](https://github.com/googlesamples/unity-jar-resolver) — already included in the AppLovin MAX Unity Plugin
+- [External Dependency Manager for Unity (EDM4U)](https://github.com/googlesamples/unity-jar-resolver) — already included in the AppLovin MAX Unity Plugin. For iOS, use EDM4U 1.2.187 or newer (or Unity's External Dependency Manager 2.1+), which can add Swift packages
 
 ## Installation
 
@@ -15,7 +15,15 @@ Unity plugin for the PremiumAds mediation adapter on AppLovin MAX (Android + iOS
 3. Click **Import**
 4. EDM4U will automatically resolve native dependencies on next build:
    - **Android:** `net.premiumads.sdk:max-adapter` (from JFrog)
-   - **iOS:** `PremiumAdsMaxAdapter` (from CocoaPods)
+   - **iOS:** `PremiumAdsMaxAdapter` as a Swift package from [max-adapter-ios-spm](https://github.com/premium-ads/max-adapter-ios-spm)
+
+### iOS: Swift Package Manager
+
+The iOS adapter is distributed as a Swift package. Releases after 1.0.1 are not on CocoaPods, because CocoaPods Trunk became read-only on 2 December 2026.
+
+- Keep **Swift Package Manager Integration** turned on in **Assets → External Dependency Manager → iOS Resolver → Settings** (it is on by default). The resolver then adds the package to the generated Xcode project and skips the `PremiumAdsMaxAdapter` pod.
+- With an older EDM4U, or with that setting off, the resolver falls back to the pod and installs adapter **1.0.1**. That version works for MAX-only apps but cannot be linked together with the PremiumAds Google (AdMob) adapter — update EDM4U to get 1.0.2.
+- The package does not pull in the Google Mobile Ads SDK. It is already in your project if you use AppLovin's Google adapter or the Google Mobile Ads Unity plugin; otherwise add it.
 
 ## Configure the MAX Custom Network
 
@@ -24,9 +32,11 @@ In the [AppLovin MAX dashboard](https://dash.applovin.com), add a Custom Network
 | Field | Value |
 |-------|-------|
 | **Network Name** | `PremiumAds Custom Adapter` |
-| **iOS Class Name** | `PremiumAdsAdapter` |
+| **iOS Class Name** | `PremiumAdsMaxAdapter` |
 | **Android Class Name** | `net.premiumads.sdk.adapter.max.PremiumAdsAdapter` |
 | **Placement / Parameter** | Your PremiumAds ad unit ID |
+
+> **iOS class name.** Use `PremiumAdsMaxAdapter` (adapter 1.0.2 or later). Ad units already set up with the old name `PremiumAdsAdapter` keep working, unless the app also includes the PremiumAds Google (AdMob) adapter: that adapter owns the name `PremiumAdsAdapter`, so in that case the MAX custom network must use `PremiumAdsMaxAdapter`.
 
 Supported formats: Banner, MREC, Interstitial, Rewarded, Native. App Open is not supported.
 
